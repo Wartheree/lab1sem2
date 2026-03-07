@@ -14,18 +14,26 @@ class String {
         length=0;
     }
 
-    String(const String& rhs) {
+    String (const String& rhs) {
         length = rhs.length;
         str = new char[length];
         std::copy(rhs.str, rhs.str + length, str);
     }
 
-    String(const char* data) {
+    String (const char* data) {
         while (*(data+length) != '\0') {
             length++;
         }
         str = new char[length];
         std::copy(data, data + length, str);
+    }
+
+    String (String&& rhs) {
+        std::cout<<"Move constructor"<<std::endl;
+        length = rhs.length;
+        str = rhs.str;
+        rhs.length = 0;
+        rhs.str = nullptr;
     }
 
     ~String() {
