@@ -4,6 +4,7 @@
 
 #include<iostream>
 
+
 class String {
     private:
         char *str;
@@ -40,7 +41,7 @@ class String {
         delete[] str;
     }
 
-    String& operator=(const String& rhs) {
+    String& operator= (const String& rhs) {
         if (&rhs!=this) {
             delete[] str;
             length = rhs.length;
